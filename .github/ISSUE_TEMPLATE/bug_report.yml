@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible DiskPilot problem.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: DiskPilot version, distribution, filesystem, desktop session, and affected provider.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a read-only scan or a disposable fixture for cleanup issues.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed results
+      description: Include relevant diagnostics with personal paths, identifiers, and tokens redacted.
+    validations:
+      required: true

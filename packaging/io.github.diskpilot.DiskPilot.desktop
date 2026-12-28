@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=DiskPilot
+GenericName=Disk Space Manager
+GenericName[he]=מנהל שטח אחסון
+Comment=Review disk usage and reclaim storage
+Comment[he]=סקירת השימוש בדיסק ופינוי שטח אחסון
+Exec=/usr/bin/diskpilot
+TryExec=/usr/bin/diskpilot
+Icon=io.github.diskpilot.DiskPilot
+Terminal=false
+Categories=System;
+Keywords=Disk;Storage;Cache;Cleanup;Btrfs;
+Keywords[he]=דיסק;אחסון;מטמון;ניקוי;

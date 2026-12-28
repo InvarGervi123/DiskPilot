@@ -1,0 +1,23 @@
+@define-color accent_color #c6a5ff;
+@define-color accent_bg_color #683eb2;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #08080b;
+@define-color headerbar_bg_color #08080b;
+@define-color view_bg_color #08080b;
+@define-color card_bg_color #141217;
+@define-color sidebar_bg_color #100d14;
+
+.storage-panel {
+  background: linear-gradient(126deg, #201631, #121016 65%);
+  border: 1px solid #332446;
+  border-radius: 18px;
+  padding: 22px;
+}
+.storage-amount { font-size: 35px; font-weight: 750; color: #efe7ff; }
+.storage-panel progressbar trough { min-height: 9px; background: #3a3047; }
+.storage-panel progressbar progress { min-height: 9px; background: #b688ff; }
+.section-title { font-size: 19px; font-weight: 700; }
+.selection-panel { border-top: 1px solid #28232f; padding: 10px 14px; background: #100e14; }
+.provider-icon { color: #c9a5ff; }
+.low-space { color: #ffbf85; }
+.risk { color: #f5c390; }

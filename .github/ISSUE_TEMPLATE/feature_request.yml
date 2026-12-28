@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a storage, cleanup, or desktop workflow improvement.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: Describe what you are trying to accomplish and where the current workflow falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed behavior
+      description: For cleanup features, describe the reviewed targets and any retention or protection rules.
+    validations:
+      required: true

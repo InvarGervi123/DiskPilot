@@ -1,0 +1,12 @@
+DiskPilot
+Copyright 2026 DiskPilot contributors
+
+The original DiskPilot source, documentation, and artwork are licensed under
+the Apache License, Version 2.0. See LICENSE.
+
+The release executables dynamically link to libalpm, part of pacman, copyright
+the Pacman Development Team and other contributors. libalpm is licensed under
+GPL-2.0-or-later. DiskPilot conveys the linked executables under GPL version 3.
+See licenses/GPL-3.0-only.txt and the corresponding source information in the
+release notes. These distribution terms do not change the Apache 2.0 license
+for the original DiskPilot sources.

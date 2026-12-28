@@ -1,0 +1,40 @@
+pkgname=diskpilot
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Review and reclaim disk space on Arch Linux'
+arch=('x86_64')
+license=('Apache-2.0' 'GPL-3.0-only')
+url='https://github.com/InvarGervi123/DiskPilot'
+depends=('glibc' 'gtk4>=4.10' 'libadwaita>=1.5' 'pacman' 'sqlite' 'polkit')
+makedepends=('rust' 'pkgconf')
+optdepends=('snapper: inspect and remove eligible snapshots'
+            'btrfs-progs: Btrfs snapshot inspection'
+            'docker: local Docker image cleanup'
+            'podman: local Podman image cleanup'
+            'systemd: persistent system journal files'
+            'polkit-gnome: authorization agent for desktop sessions without one')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('25ee207e0fc40ce7f92ba5b3f31441e5844dda8552be9ceb64883a83a1deafb5')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    # The reproducible archive normalizes mtimes. Refresh extracted inputs
+    # so Cargo detects edits when a packager reuses a target directory.
+    find src tests packaging -type f -exec touch {} +
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    cargo build --release --frozen --target-dir "${CARGO_TARGET_DIR:-$srcdir/target}"
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    cargo test --frozen --target-dir "${CARGO_TARGET_DIR:-$srcdir/target}"
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    ./install.sh --stage "$pkgdir" "${CARGO_TARGET_DIR:-$srcdir/target}/release"
+}

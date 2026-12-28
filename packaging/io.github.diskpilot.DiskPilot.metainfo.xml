@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.diskpilot.DiskPilot</id>
+  <name>DiskPilot</name>
+  <summary>Review and reclaim disk space</summary>
+  <summary xml:lang="he">סקירה ופינוי של שטח אחסון</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="io.github.diskpilot">
+    <name>DiskPilot contributors</name>
+  </developer>
+  <description>
+    <p>DiskPilot shows available storage and helps you review reclaimable space on Arch Linux and CachyOS. Inspect package caches, Snapper snapshots, system journals, temporary files and local container images before approving cleanup.</p>
+    <p>Track disk usage over time, choose when to show the app at login and use the interface in English or Hebrew.</p>
+  </description>
+  <url type="homepage">https://github.com/InvarGervi123/DiskPilot</url>
+  <url type="bugtracker">https://github.com/InvarGervi123/DiskPilot/issues</url>
+  <launchable type="desktop-id">io.github.diskpilot.DiskPilot.desktop</launchable>
+  <categories>
+    <category>System</category>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

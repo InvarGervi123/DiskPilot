@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
+  <title id="title">DiskPilot</title>
+  <desc id="description">Disk space manager for Arch Linux and CachyOS, with a purple disk and navigation needle.</desc>
+  <defs>
+    <linearGradient id="base" x1="10" y1="420" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0a0810"/>
+      <stop offset=".6" stop-color="#151022"/>
+      <stop offset="1" stop-color="#231735"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="770" y1="115" x2="1060" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#edcbff"/>
+      <stop offset="1" stop-color="#9a6fee"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#9971eb" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#9971eb" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="31" height="31" patternUnits="userSpaceOnUse">
+      <path d="M31 0H0v31" fill="none" stroke="#d7c0ff" stroke-opacity=".07"/>
+    </pattern>
+    <clipPath id="cut"><rect width="1200" height="420" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#cut)">
+    <rect width="1200" height="420" fill="url(#base)"/>
+    <path d="M625 0h575v420H530z" fill="url(#grid)"/>
+    <ellipse cx="920" cy="208" rx="325" ry="255" fill="url(#glow)"/>
+    <g fill="none" stroke="#d0afff">
+      <circle cx="923" cy="213" r="165" opacity=".13"/>
+      <circle cx="923" cy="213" r="143" opacity=".23" stroke-dasharray="1 9" stroke-width="4"/>
+      <circle cx="923" cy="213" r="113" opacity=".26" stroke-width="12"/>
+      <path d="M1007 137a113 113 0 1 0 14 135" stroke="url(#accent)" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="923" cy="213" r="72" opacity=".22"/>
+      <path d="M923 35v24m0 309v24M746 213h24m307 0h24" opacity=".45" stroke-width="2"/>
+    </g>
+    <path d="m923 210 82-37-46 71-14-23z" fill="#ead9ff"/>
+    <circle cx="918" cy="215" r="11" fill="#ead9ff"/>
+    <path d="M84 130h66" stroke="#c19aff" stroke-width="4" stroke-linecap="round"/>
+    <g font-family="system-ui, sans-serif">
+      <text x="80" y="221" font-size="88" font-weight="750" fill="#f8f1ff" letter-spacing="-4">DiskPilot</text>
+      <text x="84" y="268" font-size="26" fill="#cdbde0">Disk space manager for Arch Linux and CachyOS</text>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="419" rx="28" fill="none" stroke="#392c50"/>
+</svg>

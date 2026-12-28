@@ -1,0 +1,86 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 6 * * 1'
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    container: archlinux:base-devel
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - name: Install Arch build dependencies
+        run: pacman -Syu --noconfirm --needed git rust pkgconf gtk4 libadwaita sqlite pacman cargo-audit desktop-file-utils appstream xorg-server-xvfb xorg-xauth dbus
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Prepare an unprivileged build user
+        run: |
+          useradd -m diskpilot-ci
+          chown -R diskpilot-ci:diskpilot-ci "$GITHUB_WORKSPACE"
+      - name: Format, lint, test and build
+        run: |
+          runuser -u diskpilot-ci -- cargo fmt --check
+          runuser -u diskpilot-ci -- cargo clippy --locked --all-targets --all-features -- -D warnings
+          runuser -u diskpilot-ci -- cargo test --locked
+          runuser -u diskpilot-ci -- xvfb-run -a dbus-run-session -- env GTK_A11Y=none cargo test --locked --bin diskpilot -- --ignored --test-threads=1
+          runuser -u diskpilot-ci -- cargo build --locked
+          runuser -u diskpilot-ci -- cargo audit --file Cargo.lock
+      - name: Validate and stage desktop integration
+        shell: bash
+        run: |
+          desktop-file-validate packaging/*.desktop
+          appstreamcli validate --no-net packaging/*.metainfo.xml
+          for script in install.sh uninstall.sh scripts/source.sh packaging/arch/PKGBUILD; do
+            bash -n "$script"
+          done
+          runuser -u diskpilot-ci -- bash -c '
+            set -e
+            dir=$(mktemp -d)
+            ./install.sh --stage "$dir" target/debug
+            test -x "$dir/usr/lib/diskpilot/diskpilot-helper"
+            test -f "$dir/etc/xdg/autostart/io.github.diskpilot.DiskPilot.desktop"
+            test -f "$dir/usr/share/licenses/diskpilot/LICENSE"
+            test -f "$dir/usr/share/licenses/diskpilot/GPL-3.0-only.txt"
+            ./uninstall.sh --stage "$dir"
+            test -z "$(find "$dir" -type f -print -quit)"
+            ./scripts/source.sh
+            cd packaging/arch
+            makepkg --verifysource --noconfirm
+          '
+      - name: Build and verify the release package
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          runuser -u diskpilot-ci -- env CARGO_TARGET_DIR="$GITHUB_WORKSPACE/target" bash -c '
+            set -euo pipefail
+            cd packaging/arch
+            makepkg --noconfirm --nocolor
+            package=$(makepkg --packagelist)
+            pacman -Qip "$package"
+            output="$GITHUB_WORKSPACE/release"
+            mkdir -p "$output"
+            cp "$package" diskpilot-0.1.0.tar.gz "$output/"
+            pacman -Q pacman > "$output/arch-pacman-build.txt"
+            unpack=$(mktemp -d)
+            bsdtar -xf "$package" -C "$unpack"
+            test "$("$unpack/usr/bin/diskpilot" --version)" = "DiskPilot 0.1.0"
+            test -x "$unpack/usr/lib/diskpilot/diskpilot-helper"
+            test ! -u "$unpack/usr/lib/diskpilot/diskpilot-helper"
+            cmp "$unpack/usr/share/licenses/diskpilot/LICENSE" "$GITHUB_WORKSPACE/LICENSE"
+            cd "$output"
+            sha256sum -- *.pkg.tar.zst diskpilot-0.1.0.tar.gz arch-pacman-build.txt > SHA256SUMS
+          '
+      - name: Upload verified artifacts
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: diskpilot-arch-x86_64
+          path: release/
+          if-no-files-found: error

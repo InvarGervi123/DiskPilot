@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DiskPilot
+Comment=Review disk space after login
+Comment[he]=סקירת שטח האחסון לאחר הכניסה
+Exec=/usr/bin/diskpilot --autostart
+Icon=io.github.diskpilot.DiskPilot
+Terminal=false
+TryExec=/usr/bin/diskpilot

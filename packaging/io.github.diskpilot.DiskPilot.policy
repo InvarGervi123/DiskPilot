@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "https://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>DiskPilot</vendor>
+  <action id="io.github.diskpilot.DiskPilot.inspect">
+    <description>Inspect restricted storage candidates</description>
+    <description xml:lang="he">בדיקת פריטי אחסון מוגבלים</description>
+    <message>Authentication is required to inspect restricted storage with DiskPilot.</message>
+    <message xml:lang="he">נדרש אימות כדי לבדוק אחסון מוגבל באמצעות DiskPilot.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/diskpilot/diskpilot-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">inspect</annotate>
+  </action>
+  <action id="io.github.diskpilot.DiskPilot.clean">
+    <description>Clean the reviewed system storage selection</description>
+    <description xml:lang="he">ניקוי פריטי האחסון של המערכת שנבדקו ונבחרו</description>
+    <message>Authentication is required to remove the items approved in DiskPilot.</message>
+    <message xml:lang="he">נדרש אימות כדי להסיר פריטים שאושרו ב־DiskPilot.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/diskpilot/diskpilot-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">clean</annotate>
+  </action>
+</policyconfig>
