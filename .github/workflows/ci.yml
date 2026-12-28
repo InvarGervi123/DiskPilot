@@ -18,7 +18,7 @@ jobs:
       CARGO_BUILD_JOBS: '2'
     steps:
       - name: Install Arch build dependencies
-        run: pacman -Syu --noconfirm --needed git rust pkgconf gtk4 libadwaita sqlite pacman cargo-audit desktop-file-utils appstream xorg-server-xvfb xorg-xauth dbus
+        run: pacman -Syu --noconfirm --needed git rust pkgconf gtk4 libadwaita sqlite pacman polkit cargo-audit desktop-file-utils appstream xorg-server-xvfb xorg-xauth dbus
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Prepare an unprivileged build user
         run: |
@@ -58,24 +58,26 @@ jobs:
         if: github.event_name != 'pull_request'
         shell: bash
         run: |
-          runuser -u diskpilot-ci -- env CARGO_TARGET_DIR="$GITHUB_WORKSPACE/target" bash -c '
+          runuser -u diskpilot-ci -- env CARGO_TARGET_DIR="$GITHUB_WORKSPACE/target" PACKAGER="DiskPilot release build" bash -c '
             set -euo pipefail
             cd packaging/arch
             makepkg --noconfirm --nocolor
             package=$(makepkg --packagelist)
+            version=$(sed -n "s/^pkgver=//p" PKGBUILD)
+            source="diskpilot-$version.tar.gz"
             pacman -Qip "$package"
             output="$GITHUB_WORKSPACE/release"
             mkdir -p "$output"
-            cp "$package" diskpilot-0.1.0.tar.gz "$output/"
+            cp "$package" "$source" "$output/"
             pacman -Q pacman > "$output/arch-pacman-build.txt"
             unpack=$(mktemp -d)
             bsdtar -xf "$package" -C "$unpack"
-            test "$("$unpack/usr/bin/diskpilot" --version)" = "DiskPilot 0.1.0"
+            test "$("$unpack/usr/bin/diskpilot" --version)" = "DiskPilot $version"
             test -x "$unpack/usr/lib/diskpilot/diskpilot-helper"
             test ! -u "$unpack/usr/lib/diskpilot/diskpilot-helper"
             cmp "$unpack/usr/share/licenses/diskpilot/LICENSE" "$GITHUB_WORKSPACE/LICENSE"
             cd "$output"
-            sha256sum -- *.pkg.tar.zst diskpilot-0.1.0.tar.gz arch-pacman-build.txt > SHA256SUMS
+            sha256sum -- *.pkg.tar.zst "$source" arch-pacman-build.txt > SHA256SUMS
           '
       - name: Upload verified artifacts
         if: github.event_name != 'pull_request'

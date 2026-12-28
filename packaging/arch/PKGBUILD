@@ -3,6 +3,7 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc='Review and reclaim disk space on Arch Linux'
 arch=('x86_64')
+options=('!debug')
 license=('Apache-2.0' 'GPL-3.0-only')
 url='https://github.com/InvarGervi123/DiskPilot'
 depends=('glibc' 'gtk4>=4.10' 'libadwaita>=1.5' 'pacman' 'sqlite' 'polkit')
@@ -14,7 +15,7 @@ optdepends=('snapper: inspect and remove eligible snapshots'
             'systemd: persistent system journal files'
             'polkit-gnome: authorization agent for desktop sessions without one')
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('25ee207e0fc40ce7f92ba5b3f31441e5844dda8552be9ceb64883a83a1deafb5')
+sha256sums=('fce559ca7ff84880d46f14dfe4bc8001474425cbd66aa7ddf150a964873bc7c4')
 
 prepare() {
     cd "$pkgname-$pkgver"
